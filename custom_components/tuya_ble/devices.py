@@ -466,6 +466,10 @@ devices_database: dict[str, TuyaBLECategoryInfo] = {
                 name="Pulido PLD_P130 Smart Lever Lock",
                 lock=1,
             ),
+            "x7ltlmsv": TuyaBLEProductInfo(
+                name="K3 Smart Lock Key Box",
+                lock=1,
+            ),
         },
     ),
     "dcb": TuyaBLECategoryInfo(

@@ -282,3 +282,37 @@ class TuyaBLELock(TuyaBLEEntity, LockEntity):
                 await bluetooth_unlock.set_value(True)
             return
         await self.async_unlock(**kwargs)
+
+class TuyaBLELockK3KeyBox(TuyaBLEEntity, LockEntity):
+    """K3 Smart Lock Key Box (x7ltlmsv)."""
+
+    entity_description = EntityDescription(
+        entity_category=EntityCategory.DIAGNOSTIC,
+    )
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return lock attributes."""
+        attrs: dict[str, Any] = {}
+        
+        # Lock state (DP 46)
+        if lock_state := self._device.datapoints.get_or_create(
+            DPCode.LOCK_MOTOR_STATE, TuyaBLEDataPointType.DT_BOOL, False
+        ):
+            attrs["is_locked"] = lock_state.value
+        
+        return attrs if attrs else None
+
+    async def async_lock(self, **kwargs: Any) -> None:
+        """Lock the cover."""
+        if manual_lock := self._device.datapoints.get_or_create(
+            DPCode.MANUAL_LOCK, TuyaBLEDataPointType.DT_BOOL, True
+        ):
+            await manual_lock.set_value(True)
+
+    async def async_unlock(self, **kwargs: Any) -> None:
+        """Unlock the lock."""
+        if manual_lock := self._device.datapoints.get_or_create(
+            DPCode.MANUAL_LOCK, TuyaBLEDataPointType.DT_BOOL, False
+        ):
+            await manual_lock.set_value(False)
