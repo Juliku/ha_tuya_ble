@@ -434,6 +434,7 @@ mapping: dict[str, TuyaBLECategorySensorMapping] = {
                     "k53ok3u9",
                     "7a4xvbtt",
                     "6fibxtph",
+                    "x7ltlmsv",
                     "99gv5nmz",
                 ],  # Smart Lock
                 [
